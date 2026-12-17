@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dict-pretty"
+version = "0.1.0"
+description = "Syntax-highlighting, auto-paging wrapper and local dictd server setup for dict"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Mark Stouffer", email = "1802850+InTEGr8or@users.noreply.github.com" }
+]
+keywords = ["dict", "dictd", "dictionary", "cli", "syntax-highlighting", "wordnet", "gcide", "jargon"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Linguistic",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/bizkite-co/dict-pretty"
+Repository = "https://github.com/bizkite-co/dict-pretty.git"
+Issues = "https://github.com/bizkite-co/dict-pretty/issues"
+
+[project.scripts]
+dict = "dict_pretty.cli:run"
+dict-pretty = "dict_pretty.cli:run"
+dict-pretty-setup = "dict_pretty.setup:run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dict_pretty"]
+
+[dependency-groups]
+dev = [
+    "verkit>=0.3.0",
+    "pytest>=8.0.0",
+    "ruff>=0.9.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

@@ -1,0 +1,26 @@
+# Generated following `verkit init-agent --mise`.
+# Local checkout of verkit is used when it exists; CI/Docker/users get PyPI.
+[env]
+_.python.venv = { path = ".venv" }
+VERKIT_DEV = "{{ env.HOME }}/repos/verkit"
+UV_NO_SYNC = "1"
+
+[tasks.install]
+description = "Sync the venv and prefer the local verkit checkout"
+run = '''
+uv sync
+if [ -d "$VERKIT_DEV" ]; then uv pip install -e "$VERKIT_DEV"; fi
+'''
+
+[tasks.test]
+description = "Run unit tests"
+run = "uv run pytest"
+
+[tasks.lint]
+description = "Run ruff linter"
+run = "uv run ruff check ."
+
+[tasks.release]
+description = "Bump version, tag, and push via verkit. Pushing v* triggers PyPI publish."
+usage = 'arg "[part]" default="patch" help="major, minor, or patch"'
+run = "uv run verkit release {{usage.part}}"
